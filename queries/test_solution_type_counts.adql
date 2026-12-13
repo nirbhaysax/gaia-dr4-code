@@ -1,0 +1,5 @@
+-- run 2026-12-04 14:33, 18 rows
+SELECT solution_type, COUNT(*) AS n
+FROM gaiadr4.nss_two_body_orbit
+GROUP BY solution_type
+ORDER BY n DESC

@@ -1,0 +1,2 @@
+-- run 2026-12-04 14:28, 20 rows
+SELECT TOP 20 * FROM gaiadr4.nss_two_body_orbit

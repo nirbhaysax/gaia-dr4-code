@@ -1,0 +1,7 @@
+-- run 2026-12-07 11:13, 1415874 rows
+SELECT x.source_id, x.astro_n_obs, x.astro_circ_freq, x.astro_circ_freq_fap, x.astro_scanangle_ampl35_over_error, x.astro_scanangle_sig35
+FROM gaiadr4.nss_two_body_orbit AS o
+JOIN gaiadr4.spurious_signal AS x ON x.source_id = o.source_id
+WHERE o.solution_type IN ('Orbital', 'AstroSpectroSB1')
+  AND o.significance > 5
+  AND o.parallax > 1

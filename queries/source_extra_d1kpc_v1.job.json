@@ -1,0 +1,1 @@
+{"jobid": "774ff645-f22f-11f1-8bc2-bc97e148b76b-O", "adql": "\nSELECT x.source_id, x.tentative_parallax_bias, x.ebpminrp\nFROM gaiadr4.nss_two_body_orbit AS o\nJOIN gaiadr4.gaia_source AS x ON x.source_id = o.source_id\nWHERE o.solution_type IN ('Orbital', 'AstroSpectroSB1')\n  AND o.significance > 5\n  AND o.parallax > 1\n"}

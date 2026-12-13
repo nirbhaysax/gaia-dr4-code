@@ -1,0 +1,7 @@
+-- run 2026-12-05 02:45, 41036 rows
+SELECT m.*
+FROM gaiadr4.nss_masses AS m
+JOIN gaiadr4.nss_two_body_orbit AS o ON m.source_id = o.source_id
+WHERE o.solution_type IN ('Orbital', 'AstroSpectroSB1')
+  AND o.significance > 5
+  AND o.parallax > 1

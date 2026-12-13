@@ -1,0 +1,7 @@
+-- run 2026-12-07 11:10, 1425389 rows
+SELECT x.source_id, x.m1, x.m1_lower, x.m1_upper, x.m2, x.m2_lower, x.m2_upper, x.fluxratio, x.fluxratio_lower, x.fluxratio_upper, x.combination_method, x.m1_ref, x.flag
+FROM gaiadr4.nss_two_body_orbit AS o
+JOIN gaiadr4.nss_masses AS x ON x.source_id = o.source_id
+WHERE o.solution_type IN ('Orbital', 'AstroSpectroSB1')
+  AND o.significance > 5
+  AND o.parallax > 1

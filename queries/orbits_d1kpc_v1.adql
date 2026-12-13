@@ -1,0 +1,7 @@
+-- run 2026-12-04 14:51, 1415874 rows
+SELECT o.source_id, o.solution_type, o.subtype, o.period, o.period_error, o.eccentricity, o.eccentricity_error, o.significance, o.gof, o.flags, o.efficiency, o.tuwe, o.semi_major_axis, o.semi_major_axis_error, o.inclination, o.mass_function, o.a_thiele_innes, o.b_thiele_innes, o.f_thiele_innes, o.g_thiele_innes, o.parallax, o.parallax_error, s.ra, s.dec, s.pmra, s.pmdec, s.phot_g_mean_mag, s.bp_rp, s.ruwe, s.l, s.b, s.radial_velocity
+FROM gaiadr4.nss_two_body_orbit AS o
+JOIN gaiadr4.gaia_source AS s ON o.source_id = s.source_id
+WHERE o.solution_type IN ('Orbital', 'AstroSpectroSB1')
+  AND o.significance > 5
+  AND o.parallax > 1
