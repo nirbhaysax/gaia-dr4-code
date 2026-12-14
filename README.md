@@ -10,7 +10,8 @@ The code in this repository is the same as `code.zip` in v2 of the data record. 
 ## What can be rerun
 
 - **Notebooks 01 to 06** can be rerun from public data. They need a free Gaia archive account, and notebooks 03 and 06 download the eROSITA and TESS catalogues.
-- **Notebooks 07, 08 and 10 cannot yet be rerun from this repository.** They load files whose download code is not included here: `nb7_stars_v1.csv` (07), the APOGEE, GALAH and LAMOST matches `nb8_*_v1.csv` (08), and the ZTF light curves and periods `nb10_ztf_*` (10).
+- **Notebooks 07, 08 and 10 can be rerun from saved inputs.** The code that downloaded their inputs (`nb7_stars_v1.csv`, the APOGEE, GALAH and LAMOST extracts `nb8_*_v1.csv`, and the ZTF light curves and periods `nb10_ztf_*`) was not saved. The files themselves are in v3 of the data record. Put them in `data/`, and rebuild the ZTF light-curve file with `ztf_csv_to_pkl.py` from the same record.
+- **Those inputs can also be rebuilt from the public archives** with `rebuild/rebuild_inputs.ipynb`, written afterwards and checked against the saved files. Four come back identical (the matched sample, GALAH, LAMOST low resolution and the ZTF light curves). The rest are close, and the difference is stated: APOGEE positions rounded by up to 0.0004″, 2 extra LAMOST medium-resolution rows, and extra rows in `nb7_stars` that no notebook uses. See `rebuild/README.md`.
 - **The scripts** are records of Colab sessions (see below), not a pipeline you can run.
 - **The final samples and target lists** are on Zenodo, so the statistics can be checked from those even where a step can't be rebuilt from scratch.
 
